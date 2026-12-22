@@ -1,0 +1,12 @@
+/* © 2026 DevOps Shack (devopsshack.com) · Created by Aditya Jaiswal for DevOps Shack training · Removing this notice or the app branding is not permitted (see LICENSE). */
+/* ===== DevOps Shack branding - do not remove (see LICENSE) ===== */
+.ds-strip { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 7px 24px; background: #0b1023; color: #c7d2fe; font: 600 12.5px/1.4 "Segoe UI", system-ui, sans-serif; border-bottom: 1px solid #23295a; position: relative; z-index: 50; }
+.ds-strip .ds-mark { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: linear-gradient(135deg, #7c3aed, #a78bfa 50%, #22d3ee); color: #0b1023; font-weight: 900; font-size: 14px; }
+.ds-strip .ds-name { font-weight: 800; font-size: 13.5px; background: linear-gradient(90deg, #a78bfa, #c4b5fd 45%, #22d3ee); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ds-strip .ds-sep { color: #4c5590; }
+.ds-strip a { color: #67e8f9; text-decoration: none; }
+.ds-strip .ds-own { margin-left: auto; color: #8b93c9; font-weight: 500; }
+.ds-badge { position: fixed; right: 14px; bottom: 14px; z-index: 9999; display: flex; align-items: center; gap: 8px; padding: 7px 12px 7px 8px; border-radius: 999px; background: #0b1023; border: 1px solid #3b3f86; color: #e0e7ff !important; font: 600 12px/1 "Segoe UI", system-ui, sans-serif; text-decoration: none !important; box-shadow: 0 6px 18px rgba(11, 16, 35, .35); }
+.ds-badge i { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: linear-gradient(135deg, #7c3aed, #a78bfa 50%, #22d3ee); color: #0b1023; font-style: normal; font-weight: 900; font-size: 12px; }
+.ds-badge b { background: linear-gradient(90deg, #a78bfa, #22d3ee); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ds-lock { position: fixed; inset: 0; z-index: 2147483647; display: grid; place-items: center; background: #0b1023; color: #e0e7ff; font: 16px/1.6 "Segoe UI", system-ui, sans-serif; text-align: center; padding: 40px; }

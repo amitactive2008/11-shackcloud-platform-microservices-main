@@ -1,0 +1,16 @@
+# © 2026 DevOps Shack (devopsshack.com) · ShackCloud Platform
+# Runs Mailpit (the fake mail server) as a systemd service, like the other infrastructure.
+#   sudo cp infra/mailpit.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now mailpit
+# SMTP for notification-service: port 1025 · web inbox: http://<vm-ip>:8025
+[Unit]
+Description=Mailpit - fake SMTP server with a web inbox (ShackCloud Platform)
+After=network.target
+
+[Service]
+ExecStart=/usr/local/bin/mailpit
+Restart=always
+DynamicUser=yes
+
+[Install]
+WantedBy=multi-user.target

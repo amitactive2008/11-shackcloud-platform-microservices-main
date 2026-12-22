@@ -1,0 +1,4 @@
+# © 2026 DevOps Shack (devopsshack.com) · Created by Aditya Jaiswal for DevOps Shack training · Removing this notice or the app branding is not permitted (see LICENSE).
+fastapi==0.115.4          # web framework (REST API)
+uvicorn[standard]==0.32.0 # ASGI server that runs FastAPI
+pika==1.3.2               # RabbitMQ client

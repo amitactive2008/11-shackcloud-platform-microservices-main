@@ -1,0 +1,43 @@
+DevOps Shack Training License
+Copyright © 2026 DevOps Shack (https://devopsshack.com). All rights reserved.
+Created by Aditya Jaiswal for DevOps Shack training.
+
+This repository contains the "Build Tools Module" projects of DevOps Shack:
+ShackPulse, ShackRequest, ShackBill, ShackConsole, ShackQuote, ShackProvision and
+the ShackCloud Platform (Projects 01-11), including
+their source code, user interfaces, sample data, documentation and design.
+
+1. WHAT YOU MAY DO
+   If you are a DevOps Shack learner, you may:
+   a) download, build, run and modify these projects for your own learning;
+   b) deploy them on your own machines and cloud accounts for practice;
+   c) show them in your personal portfolio, resume and interviews as projects
+      you implemented during DevOps Shack training,
+   as long as ALL DevOps Shack branding and notices stay in place and visible
+   (see section 3).
+
+2. WHAT YOU MAY NOT DO
+   Without prior written permission from DevOps Shack, you may not:
+   a) remove, hide, alter or replace the DevOps Shack name, branding strip,
+      "Built by DevOps Shack" badge, copyright headers, banners, response headers,
+      integrity checks or this LICENSE;
+   b) claim that you or anyone other than DevOps Shack created these applications
+      or this material;
+   c) publish, re-upload or redistribute this material (in whole or in part) as
+      your own, including in other GitHub repositories, courses, videos, blogs,
+      training programs, bootcamps or paid services;
+   d) sell, sublicense or use this material for any commercial training or
+      commercial product.
+
+3. BRANDING THAT MUST STAY
+   Every application shows a DevOps Shack branding strip at the top of the page and
+   a "Built by DevOps Shack" badge, sends X-Built-By / X-DevOps-Shack-* HTTP headers,
+   exposes /api/brand and verifies a branding fingerprint (161fd73c) at build time
+   and at start-up. Each source file carries a DevOps Shack copyright header.
+   Tampering with any of these is a breach of this license.
+
+4. NO WARRANTY
+   This material is provided "as is" for education, without warranty of any kind.
+   DevOps Shack is not liable for any use of it.
+
+Permissions and enquiries: office@devopsshack.com · https://devopsshack.com

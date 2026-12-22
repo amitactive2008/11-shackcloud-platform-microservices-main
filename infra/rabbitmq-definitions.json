@@ -1,0 +1,249 @@
+{
+  "_comment": "© 2026 DevOps Shack (devopsshack.com) · ShackCloud Platform RabbitMQ layout - loaded by RabbitMQ at start-up so every queue exists BEFORE the first event is published (otherwise an event published while its subscriber is still starting would be dropped). Login: shack / shack123.",
+  "users": [
+    {
+      "name": "shack",
+      "password_hash": "bUGuwXk6AIO8slGwCsYcIAguDRTe00sAgoudcVcm6H58RUr5",
+      "hashing_algorithm": "rabbit_password_hashing_sha256",
+      "tags": [
+        "administrator"
+      ]
+    }
+  ],
+  "vhosts": [
+    {
+      "name": "/"
+    }
+  ],
+  "permissions": [
+    {
+      "user": "shack",
+      "vhost": "/",
+      "configure": ".*",
+      "write": ".*",
+      "read": ".*"
+    }
+  ],
+  "exchanges": [
+    {
+      "name": "shackcloud.events",
+      "vhost": "/",
+      "type": "topic",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    },
+    {
+      "name": "shackcloud.dlx",
+      "vhost": "/",
+      "type": "direct",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    }
+  ],
+  "queues": [
+    {
+      "name": "engagement.events.dlq",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "engagement.events",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-dead-letter-exchange": "shackcloud.dlx",
+        "x-dead-letter-routing-key": "engagement.events"
+      }
+    },
+    {
+      "name": "provisioning.events.dlq",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "provisioning.events",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-dead-letter-exchange": "shackcloud.dlx",
+        "x-dead-letter-routing-key": "provisioning.events"
+      }
+    },
+    {
+      "name": "provisioning.jobs.dlq",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "provisioning.jobs",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-dead-letter-exchange": "shackcloud.dlx",
+        "x-dead-letter-routing-key": "provisioning.jobs"
+      }
+    },
+    {
+      "name": "billing.events.dlq",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "billing.events",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-dead-letter-exchange": "shackcloud.dlx",
+        "x-dead-letter-routing-key": "billing.events"
+      }
+    },
+    {
+      "name": "resource.events.dlq",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "resource.events",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-dead-letter-exchange": "shackcloud.dlx",
+        "x-dead-letter-routing-key": "resource.events"
+      }
+    },
+    {
+      "name": "notification.events.dlq",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "notification.events",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-dead-letter-exchange": "shackcloud.dlx",
+        "x-dead-letter-routing-key": "notification.events"
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "source": "shackcloud.dlx",
+      "vhost": "/",
+      "destination": "engagement.events.dlq",
+      "destination_type": "queue",
+      "routing_key": "engagement.events",
+      "arguments": {}
+    },
+    {
+      "source": "shackcloud.events",
+      "vhost": "/",
+      "destination": "engagement.events",
+      "destination_type": "queue",
+      "routing_key": "quote.won",
+      "arguments": {}
+    },
+    {
+      "source": "shackcloud.dlx",
+      "vhost": "/",
+      "destination": "provisioning.events.dlq",
+      "destination_type": "queue",
+      "routing_key": "provisioning.events",
+      "arguments": {}
+    },
+    {
+      "source": "shackcloud.events",
+      "vhost": "/",
+      "destination": "provisioning.events",
+      "destination_type": "queue",
+      "routing_key": "engagement.created",
+      "arguments": {}
+    },
+    {
+      "source": "shackcloud.dlx",
+      "vhost": "/",
+      "destination": "provisioning.jobs.dlq",
+      "destination_type": "queue",
+      "routing_key": "provisioning.jobs",
+      "arguments": {}
+    },
+    {
+      "source": "shackcloud.dlx",
+      "vhost": "/",
+      "destination": "billing.events.dlq",
+      "destination_type": "queue",
+      "routing_key": "billing.events",
+      "arguments": {}
+    },
+    {
+      "source": "shackcloud.events",
+      "vhost": "/",
+      "destination": "billing.events",
+      "destination_type": "queue",
+      "routing_key": "engagement.created",
+      "arguments": {}
+    },
+    {
+      "source": "shackcloud.events",
+      "vhost": "/",
+      "destination": "billing.events",
+      "destination_type": "queue",
+      "routing_key": "resource.provisioned",
+      "arguments": {}
+    },
+    {
+      "source": "shackcloud.dlx",
+      "vhost": "/",
+      "destination": "resource.events.dlq",
+      "destination_type": "queue",
+      "routing_key": "resource.events",
+      "arguments": {}
+    },
+    {
+      "source": "shackcloud.events",
+      "vhost": "/",
+      "destination": "resource.events",
+      "destination_type": "queue",
+      "routing_key": "resource.provisioned",
+      "arguments": {}
+    },
+    {
+      "source": "shackcloud.dlx",
+      "vhost": "/",
+      "destination": "notification.events.dlq",
+      "destination_type": "queue",
+      "routing_key": "notification.events",
+      "arguments": {}
+    },
+    {
+      "source": "shackcloud.events",
+      "vhost": "/",
+      "destination": "notification.events",
+      "destination_type": "queue",
+      "routing_key": "#",
+      "arguments": {}
+    }
+  ]
+}
